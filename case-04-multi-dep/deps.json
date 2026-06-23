@@ -1,0 +1,13 @@
+{
+  "_comment": "Case 4 — multiple deps, each with value + digest. Discussion #34567 (db.de). First dep updated; the second failed with 'currentDigest not found in string to replace'.",
+  "first": {
+    "depName": "docker.io/library/nginx",
+    "currentValue": "1.27.0",
+    "currentDigest": "sha256:98f8ec75657d21b924fe4f69b6b9bff2f6550ea48838af479d8894a852000e40"
+  },
+  "second": {
+    "depName": "docker.io/library/redis",
+    "currentValue": "7.4.0",
+    "currentDigest": "sha256:6725a7dc7a44a6486b9d0a5172b10ccaf0c2ea600df87c0b93450d0e7769297f"
+  }
+}

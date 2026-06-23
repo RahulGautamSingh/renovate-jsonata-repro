@@ -1,0 +1,77 @@
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  // Repro for the JSONata custom-manager auto-replace bugs and PR #43535.
+  // Each custom manager is scoped to one case file. The bazel case (07) is handled
+  // by the native bazel-module manager and needs no custom manager here.
+  dependencyDashboard: true,
+  customManagers: [
+    // Case 1 — Helm values.yaml, value + digest (discussion #34567)
+    {
+      customType: 'jsonata',
+      fileFormat: 'yaml',
+      managerFilePatterns: ['/case-01-helm/values\\.yaml$/'],
+      matchStrings: ['[{ "depName": image, "currentValue": tag, "currentDigest": digest }]'],
+      datasourceTemplate: 'docker',
+    },
+    // Case 2 — image list, registry+repository -> packageName (discussion #34567)
+    {
+      customType: 'jsonata',
+      fileFormat: 'yaml',
+      managerFilePatterns: ['/case-02-image-list/images/.*\\.yaml$/'],
+      matchStrings: [
+        'spec.sources.{ "depName": repository, "packageName": registry & "/" & repository, "currentValue": tag, "currentDigest": digest }',
+      ],
+      datasourceTemplate: 'docker',
+    },
+    // Case 3 — Helmfile, value@digest combined in one token (discussion #34567)
+    {
+      customType: 'jsonata',
+      fileFormat: 'yaml',
+      managerFilePatterns: ['/case-03-helmfile/helmfile\\.yaml$/'],
+      matchStrings: [
+        '$map($filter(releases, function($v){$contains($v.chart, "single-app")}), function($v){{ "depName": $v.values[0].image.name, "currentValue": $split($v.values[0].image.tag, "@")[0], "currentDigest": $split($v.values[0].image.tag, "@")[1] }})',
+      ],
+      datasourceTemplate: 'docker',
+    },
+    // Case 4 — multiple deps each with value + digest (discussion #34567)
+    {
+      customType: 'jsonata',
+      fileFormat: 'json',
+      managerFilePatterns: ['/case-04-multi-dep/deps\\.json$/'],
+      matchStrings: ['$each($, function($v, $k){ { "depName": $v.depName, "currentValue": $v.currentValue, "currentDigest": $v.currentDigest } })[depName]'],
+      datasourceTemplate: 'docker',
+    },
+    // Case 5 — JSON array, value + digest together (canonical #36461 shape)
+    {
+      customType: 'jsonata',
+      fileFormat: 'json',
+      managerFilePatterns: ['/case-05-github-releases/artifacts\\.json$/'],
+      matchStrings: ['$.{ "depName": package, "currentValue": version, "currentDigest": digest }'],
+      datasourceTemplate: 'docker',
+    },
+    // Case 6 — git-refs, digest-only; currentValue = branch (discussion #36967)
+    {
+      customType: 'jsonata',
+      fileFormat: 'yaml',
+      managerFilePatterns: ['/case-06-git-refs/git-deps\\.yaml$/'],
+      matchStrings: [
+        'dependencies.{ "depName": name, "packageName": repo, "currentValue": branch, "currentDigest": commit }',
+      ],
+      datasourceTemplate: 'git-refs',
+    },
+    // Case 8 — autoReplaceStringTemplate (THE fix in PR #43535) (discussion #34567)
+    {
+      customType: 'jsonata',
+      fileFormat: 'json',
+      managerFilePatterns: ['/case-08-bc-app-json/app\\.json$/'],
+      matchStrings: [
+        "dependencies[publisher!='Microsoft'].{ \"depName\": publisher & '/' & name, \"packageName\": $replace(publisher, /\\s+/, '') & '.' & $replace(name, /\\s+/, '') & '.symbols.' & id, \"currentValue\": version }",
+      ],
+      datasourceTemplate: 'nuget',
+      registryUrlTemplate: 'https://pkgs.dev.azure.com/dynamicssmb2/DynamicsBCPublicFeeds/_packaging/AppSourceSymbols/nuget/v3/index.json',
+      versioningTemplate: 'nuget',
+      // Re-append `.0` to 3-part NuGet-normalized versions; leave 4-part versions alone.
+      autoReplaceStringTemplate: '{{replace "^(\\d+\\.\\d+\\.\\d+)$" "$1.0" newValue}}',
+    },
+  ],
+}

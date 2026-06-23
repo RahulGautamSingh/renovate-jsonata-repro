@@ -1,0 +1,10 @@
+# Case 6 — git-refs datasource, DIGEST-ONLY update. Discussion #36967 (Mend-hosted).
+# currentValue = branch name, currentDigest = commit hash. Renovate tried to replace
+# the branch name instead of the commit -> "currentDigest not found in string to replace".
+# NOTE: the `commit` below is a deliberately-stale placeholder so Renovate produces an
+# update to the current head of the branch. Renovate replaces it regardless of its value.
+dependencies:
+  - name: jq
+    repo: https://github.com/jqlang/jq
+    branch: master
+    commit: "0000000000000000000000000000000000000001"

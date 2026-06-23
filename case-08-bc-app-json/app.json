@@ -1,0 +1,15 @@
+{
+  "_comment": "Case 8 — THE case PR #43535 fixes. autoReplaceStringTemplate must be propagated from the JSONata manager so the write-back value can be reshaped. Business Central requires 4-part versions; NuGet normalizes 27.0.0.0 -> 27.0.0. The template re-appends '.0' to 3-part values. Before the fix the template is silently ignored and 27.0.0 is written raw.",
+  "id": "a8f9e1d2-3b4c-5678-9abc-def012345678",
+  "name": "AL Example Renovate",
+  "publisher": "Example Publisher",
+  "version": "1.0.0.0",
+  "dependencies": [
+    {
+      "id": "5491b2df-228f-423d-b36a-bcfb380f4f5a",
+      "name": "1Vision Moxa-2-PrintVis IoT Connector",
+      "publisher": "1Vision365",
+      "version": "26.0.0.1"
+    }
+  ]
+}

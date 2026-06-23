@@ -1,0 +1,8 @@
+[
+  {
+    "_comment": "Case 5 — canonical #36461 shape: JSON array, value + digest updated together. Original report used github-releases (which does not emit a digest to replace), so this runnable repro uses the docker datasource to actually produce a simultaneous value+digest update.",
+    "package": "docker.io/library/nginx",
+    "version": "1.27.0",
+    "digest": "sha256:98f8ec75657d21b924fe4f69b6b9bff2f6550ea48838af479d8894a852000e40"
+  }
+]

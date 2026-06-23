@@ -1,0 +1,10 @@
+# Case 7 — Bazel git_override DIGEST-ONLY update. Discussion #38252 (regression from
+# PR #38066, broke at v41.131.0). Native bazel-module manager (no custom manager needed).
+# The commit is a stale placeholder; Renovate updates it to the head of the default branch.
+bazel_dep(name = "bazel_skylib", version = "1.7.1")
+
+git_override(
+    module_name = "bazel_skylib",
+    remote = "https://github.com/bazelbuild/bazel-skylib.git",
+    commit = "0000000000000000000000000000000000000002",
+)

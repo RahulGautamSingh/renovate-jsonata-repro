@@ -1,0 +1,6 @@
+# Case 1 — Helm values.yaml, docker image with value + digest in separate tokens
+# Discussion #34567 (original report). Regex manager worked, JSONata failed:
+# "currentDigest not found in string to replace".
+image: docker.io/library/nginx
+tag: "1.27.0"
+digest: "sha256:98f8ec75657d21b924fe4f69b6b9bff2f6550ea48838af479d8894a852000e40"

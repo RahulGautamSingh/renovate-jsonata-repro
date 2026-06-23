@@ -1,0 +1,8 @@
+# Case 2 — Image list, registry+repository joined into packageName, value + digest
+# Discussion #34567 (GitLab, v39.238.1). Same "Digest is not updated" failure.
+spec:
+  sources:
+    - registry: docker.io
+      repository: library/redis
+      tag: "7.4.0"
+      digest: "sha256:6725a7dc7a44a6486b9d0a5172b10ccaf0c2ea600df87c0b93450d0e7769297f"
