@@ -7,7 +7,7 @@
   },
   "second": {
     "depName": "docker.io/library/redis",
-    "currentValue": "7.4.0",
-    "currentDigest": "sha256:6725a7dc7a44a6486b9d0a5172b10ccaf0c2ea600df87c0b93450d0e7769297f"
+    "currentValue": "7.4.9",
+    "currentDigest": "sha256:33d7c9a245edd95e6703a0addbeaa48fe40c3b3b4783627a72085155462ebfdb"
   }
 }
