@@ -4,6 +4,11 @@
   // Each custom manager is scoped to one case file. The bazel case (07) is handled
   // by the native bazel-module manager and needs no custom manager here.
   dependencyDashboard: true,
+  // Only run the managers these cases test. Without this, built-in managers also match
+  // the case files — notably the native `helmfile` manager picks up case-03's
+  // helmfile.yaml, follows the `../../charts/single-app` path outside the repo, and aborts
+  // the whole run with `file-access-violation-error`. `bazel-module` is kept for case 7.
+  enabledManagers: ['custom.jsonata', 'bazel-module'],
   customManagers: [
     // Case 1 — Helm values.yaml, value + digest (discussion #34567)
     {
