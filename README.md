@@ -52,27 +52,5 @@ With the PR, the template `{{replace "^(\d+\.\d+\.\d+)$" "$1.0" newValue}}` re-a
 ```
 
 (4-part versions with a non-zero revision are left untouched by the template.)
-
-## How to run
-
-From the PR branch checkout of renovate, build it, then dry-run against this repo using
-the `local` platform:
-
-```bash
-# in your renovate checkout (branch fix/jsonata-auto-replace-string-template)
-pnpm build
-
-# then, from this repo:
-cd /path/to/renovate-jsonata-repro
-LOG_LEVEL=debug \
-  RENOVATE_CONFIG_FILE=renovate.json5 \
-  node /path/to/renovate/dist/renovate.js --platform=local --dry-run=full
-```
-
-`--dry-run=full` prints the would-be file edits without pushing. Search the log for each
-`packageFile` and confirm the patched content matches the **Expected results** above. The
-absence of `currentDigest not found in string to replace` and `Digest is not updated`
-confirms cases 1–7; the `27.0.0.0` write-back confirms case 8.
-
-> The stale `commit:` hashes in cases 6 and 7 are placeholders — Renovate replaces them
+t:` hashes in cases 6 and 7 are placeholders — Renovate replaces them
 > with the current branch head regardless of value.
